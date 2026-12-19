@@ -31,8 +31,14 @@ English API https://engopendart.fss.or.kr/engapi).
 - Source: Financial Supervisory Service (FSS) Open DART, Korea.
 - Data is provided as filed by the disclosing companies. The FSS does not guarantee accuracy or completeness and does
   not review, approve, or endorse this dataset. This is an independent derivative dataset, not affiliated with the FSS.
-- Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④). It is NOT KOGL Type 1 data
-  (not licensed under the Korea Open Government License), and this notice does not assert KOGL terms.
+- Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④). Attribution "Source: Financial
+  Supervisory Service (FSS) Open DART (opendart.fss.or.kr)" is required. This is an unofficial English normalization
+  including derived metrics; it is not an official translation.
+- License for the API and the full dataset: Standard (Internal Analysis) and Commercial (AI Agent / MCP / App
+  Integration) use are permitted. Reselling or redistributing the raw CSV/Parquet dataset itself to third parties is
+  not permitted (enterprise redistribution licensing: zenithse1211@gmail.com).
+- Free sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and
+  applicable consumer laws.
 - No KRX stock price, market capitalization, or trading data is included; index membership was used only to select
   the company universe.
 - Not investment, legal, or tax advice. No recommendations, ratings, forecasts, price targets, or trading signals.

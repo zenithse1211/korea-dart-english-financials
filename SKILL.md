@@ -1,7 +1,7 @@
 ---
 name: korea-dart-english-financials
 description: English financial statement data and 90-day disclosure records for 350 Korean listed companies (KOSPI 200 + KOSDAQ 150), from the FSS Open DART English API. Use when a task needs Korean company financials (revenue, operating income, net income, assets, liabilities, equity, cash flow, ratios) or recent corporate disclosures in English — via x402 pay-per-call (USDC on Base) or the free 10-company sample.
-license: MIT (skill document); data derived from FSS Open DART public data
+license: MIT (skill document); data derived from FSS Open DART public data — license: Standard (internal analysis) + Commercial (AI agent / MCP / app integration), raw dataset resale or redistribution not permitted
 ---
 
 # Korean DART English Financials & Disclosures API
@@ -11,6 +11,18 @@ Base URL: `https://krdata-dart-api.krdata.workers.dev`
 Data source: Financial Supervisory Service (FSS) Open DART English API (`https://engopendart.fss.or.kr/engapi`),
 snapshot 2026-12-19 (KST). 350 companies: KOSPI 200 + KOSDAQ 150 (index membership as of 2026-12-11 KRX rebalance).
 All figures are factual, historical, as filed. **Not investment, legal, or tax advice.**
+
+Coverage: the x402 API serves the latest 3 annual years (FY2023–FY2025) and 2025 Q1–Q4 from D1 (2,069 period rows =
+6 fetched filing periods per company: FY2023, FY2024, FY2025 annual reports + 2025 Q1/H1/Q3 interim reports; 336/350
+companies have all 6). The $29 CSV + Parquet dataset covers the full FY2021–FY2025 annual series (1,702 rows) and
+2025 Q1–Q4 quarterly (1,380 rows), plus 7,205 disclosure events (2026-09-21..2026-12-19).
+
+## License & refunds
+
+- **Standard (Internal Analysis)** — internal analysis, investment research, and use in data pipelines are permitted.
+- **Commercial (AI Agent / MCP / App Integration)** — use inside your own AI agents, MCP servers, and commercial applications (API calls, embedded data, products and services) is permitted. **Reselling or redistributing the raw CSV/Parquet dataset itself to third parties is not permitted** (enterprise redistribution license: zenithse1211@gmail.com).
+- **Source attribution** — "Source: Financial Supervisory Service (FSS) Open DART (opendart.fss.or.kr)". Unofficial English normalization including derived metrics; not an official translation and not investment, legal, or tax advice.
+- **Refunds** — free 10-company sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and applicable consumer laws.
 
 ## Endpoints
 
@@ -108,22 +120,23 @@ and 12-month real-estate trade metrics for all 427 administrative dongs in Seoul
 
 1. **Check Samsung Electronics (`005930`) latest disclosures (90-day rolling feed, 1-min weekday Cron)**:
    - Free sample check: `GET https://krdata-dart-api.krdata.workers.dev/v1/sample/disclosures?ticker=005930`
-   - Paid x402 ($0.01): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/disclosures?ticker=005930`
+   - Paid x402 ($0.01): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/recent-disclosures?ticker=005930&days=90`
 2. **Compare a company's quarterly revenue across periods**:
    - Free sample check: `GET https://krdata-dart-api.krdata.workers.dev/v1/sample/financials?ticker=005930`
-   - Paid x402 ($0.02): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/financials?ticker=005930&period=quarterly` (inspect `is_derived` flag before citing derived Q4 figures)
+   - Paid x402 ($0.02): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/quarterly-financials?ticker=005930&quarters=4` (inspect `is_derived` before citing derived Q2/Q4 figures)
 3. **Collect 90-day disclosures for a specific sector / market**:
-   - First list target tickers by market/sector via `GET /v1/x402/companies?market=KOSPI` ($0.01) or `/v1/sample/companies` (free 10-company sample), then fetch `GET /v1/x402/disclosures?ticker={code}` ($0.01) for each target company.
-4. **Verify whether a filing is a correction / restatement (`is_correction`)**:
-   - Inspect `is_correction: true` and `event_type` / `tags` inside `/v1/x402/disclosures?ticker={code}` (or `is_correction=true` filter when checking recent restatements).
+   - Pick target tickers from the dataset `companies` table (CSV/Parquet) or start from `/v1/sample/companies` (free 10-company sample), then fetch `GET /v1/x402/recent-disclosures?ticker={code}&days=90` ($0.01) for each target company.
+4. **Verify whether a filing is a correction / restatement (`is_amendment`)**:
+   - Inspect `is_amendment: true` and `event_type` / `tags` inside `/v1/x402/recent-disclosures?ticker={code}` (a corrected filing's title starts with `[Corrected …]`).
 5. **Generate standardized financial ratios JSON for a target company**:
-   - Fetch `GET /v1/x402/financials?ticker={code}` ($0.02) or full bundle `GET /v1/x402/company-bundle?ticker={code}` ($0.05) to compute operating margin (`operating_income / revenue`), debt-to-equity (`total_liabilities / total_equity`), and YoY growth in clean English JSON.
+   - Fetch `GET /v1/x402/company-financials?ticker={code}&years=3` ($0.02) or the full bundle `GET /v1/x402/company-snapshot?ticker={code}` ($0.05) to compute operating margin (`operating_income / revenue`), debt-to-equity (`total_liabilities / total_equity`), and YoY growth in clean English JSON.
 6. **Error handling (400 vs 402) & freshness boundary**:
-   - `400 BAD_REQUEST`: Parameter validation failed **before** payment — fix ticker/query without spending USDC.
-   - `402 PAYMENT-REQUIRED`: Sign Base USDC payment header and retry; verify `PAYMENT-RESPONSE` receipt.
-   - **Freshness**: Disclosures auto-sync via Open DART Cron (1-min weekday 07:00–20:00 KST, 15-min nights/weekends); financial statements & Polar `$29` ZIP are static point-in-time snapshots (through FY2025).
+   - `400 INVALID_TICKER` / `INVALID_PARAMETER` / `MISSING_PARAMETER`: validation failed **before** payment — fix the ticker/query without spending USDC.
+   - `402 PAYMENT-REQUIRED`: sign the Base USDC payment header and retry; verify the `PAYMENT-RESPONSE` receipt.
+   - **Freshness**: Disclosures auto-sync via the Open DART Cron (1-min weekdays 07:00–20:00 KST, 15-min nights/weekends); financial statements & the Polar `$29` ZIP are static point-in-time snapshots (FY2021–FY2025 annual; API returns the latest 3 years FY2023–FY2025).
 
 ## Attribution required when reporting results
 
 > Source: Financial Supervisory Service (FSS) Open DART, Korea. Data as filed by the disclosing companies; the FSS does
-> not guarantee accuracy or completeness. Not investment, legal, or tax advice.
+> not guarantee accuracy or completeness. Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④).
+> Not investment, legal, or tax advice.

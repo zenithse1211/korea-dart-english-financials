@@ -38,8 +38,10 @@ available through the paid x402 API and the paid dataset bundle (see Links).
 ## What the full dataset contains (350 companies, not in this sample)
 
 - Companies: **350 / 350** (KOSPI 200 = 200, KOSDAQ 150 = 150).
+- Table rows in the full dataset: `companies` 350; `financials_annual` **1,702 rows (FY2021–FY2025)**; `financials_quarterly` **1,380 rows (2025 Q1–Q4)**; `disclosures_90d` **7,205 rows**.
 - Filings fetched per company (6 periods): FY2023, FY2024, FY2025 annual reports + 2025 Q1, H1, Q3 interim reports.
   - 336 / 350 companies (96.0%) have all 6 periods; the remainder are recent listings with fewer filed reports.
+  - The 1,702 annual rows = FY2021 336 + FY2022 336 + FY2023 336 + FY2024 344 + FY2025 350; FY2021–FY2022 come from the FY2023 annual report's comparative columns. The 1,380 quarterly rows = 345 companies × 4 quarters (Q2/Q4 derived).
   - Consolidated statements (CFS) are used when filed (322 companies); otherwise separate statements (OFS) and `basis=OFS` is recorded (28 companies).
 - Standard metrics: revenue populated for 336 / 350 companies (14 financial-sector companies have no IFRS Revenue line and are labeled `sector_schema=financial`; 6 insurers use IFRS 17 `Insurance revenue`); operating income, net income, total assets, total liabilities, total equity and operating cash flow populated for 350 / 350 companies (at least one period each).
 - Disclosures: 7,205 events across 350 companies (2026-09-21..2026-12-19), classified into 20 English event types.
@@ -55,9 +57,17 @@ available through the paid x402 API and the paid dataset bundle (see Links).
 
 Source: Financial Supervisory Service (FSS) Open DART, Korea — https://opendart.fss.or.kr (English API: https://engopendart.fss.or.kr/engapi). Data as filed by the disclosing companies. The FSS does not guarantee accuracy or completeness. This dataset is an independent derivative dataset and is not endorsed by or affiliated with the FSS.
 
-Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④) and is **not** licensed under KOGL
-(Korea Open Government License) Type 1. This dataset is an independent derivative work; the FSS does not review,
-approve, or endorse it. Cite it as: "Source: Financial Supervisory Service (FSS) Open DART, Korea."
+Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④). This dataset is an independent derivative work; the FSS does not review, approve, or endorse it. Cite it as: "Source: Financial Supervisory Service (FSS) Open DART, Korea."
+
+### License (API and full dataset)
+
+- **Standard (Internal Analysis)** — internal analysis, investment research, and use in data pipelines are permitted.
+- **Commercial (AI Agent / MCP / App Integration)** — use inside your own AI agents, MCP servers, and commercial applications (API calls, embedded data, products and services) is permitted. **Reselling or redistributing the raw CSV/Parquet dataset itself to third parties is not permitted** (enterprise redistribution license: zenithse1211@gmail.com).
+- **Source attribution** — "Source: Financial Supervisory Service (FSS) Open DART (opendart.fss.or.kr)". Unofficial English normalization including derived metrics; not an official translation and not investment, legal, or tax advice.
+
+### Refunds
+
+Free 10-company sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and applicable consumer laws.
 
 ## Disclaimer
 

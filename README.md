@@ -75,17 +75,29 @@ curl "https://krdata-dart-api.krdata.workers.dev/v1/sample/financials?ticker=005
 - `SKILL.md` — agent skill: how to call and interpret the API
 - `LICENSE` — MIT for code and documentation; FSS Open DART data notice for the data
 
-The full 350-company dataset (336 companies with all 6 filings, 7,205 disclosure events) is available through the x402
+The full 350-company dataset (companies 350 rows; financials_annual 1,702 rows FY2021–FY2025; financials_quarterly 1,380 rows 2025 Q1–Q4; disclosures_90d 7,205 rows; 336/350 companies with all 6 fetched filing periods) is available through the x402
 API and the paid CSV + Parquet bundle ($29 one-time, instant download via Polar):
 https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4 — it is not in this repository.
 The free 10-company sample is also on Hugging Face:
 https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample
 
+### Full dataset (350 companies — not in this repository)
+
+| File | Rows | Description |
+|---|---:|---|
+| `companies.csv` / `.parquet` | 350 | Company master |
+| `financials_annual.csv` / `.parquet` | 1,702 | FY2021–FY2025 annual standardized metrics (33 items) + ratios (336 / 336 / 336 / 344 / 350 rows per fiscal year) |
+| `financials_quarterly.csv` / `.parquet` | 1,380 | 2025 Q1–Q4 quarterly figures (345 companies × 4 quarters; Q2/Q4 derived, `is_derived=true`) |
+| `disclosures_90d.csv` / `.parquet` | 7,205 | 90-day disclosure events (2026-09-21 .. 2026-12-19) |
+
+- **API scope (D1, 2,069 period rows):** 6 fetched filing periods per company — FY2023, FY2024, FY2025 annual reports + 2025 Q1/H1/Q3 interim reports (336/350 companies have all 6). The x402 API serves the latest 3 annual years (FY2023–FY2025) + 2025 Q1–Q4.
+- **Dataset scope:** the $29 CSV + Parquet bundle adds the full FY2021–FY2025 annual series (1,702 rows; FY2021–FY2022 are the comparative columns of the FY2023 annual report, `is_comparative_column=true`) and 1,380 quarterly rows.
+
 ## Attribution
 
 Source: Financial Supervisory Service (FSS) Open DART, Korea — https://opendart.fss.or.kr (English API: https://engopendart.fss.or.kr/engapi). Data as filed by the disclosing companies. The FSS does not guarantee accuracy or completeness. This dataset is an independent derivative dataset and is not endorsed by or affiliated with the FSS.
 
-Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④); it is **not** KOGL Type 1 data.
+Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④). Attribution to FSS Open DART is required; this is an unofficial English normalization that includes derived metrics and is not an official translation.
 
 ## Disclaimer
 
@@ -93,7 +105,17 @@ Not investment, legal, or tax advice. This dataset consists of factual, historic
 
 ## License
 
+Two license tiers apply to the API and the dataset:
+
+- **Standard (Internal Analysis)** — internal analysis, investment research, and use in data pipelines are permitted.
+- **Commercial (AI Agent / MCP / App Integration)** — use inside your own AI agents, MCP servers, and commercial applications (API calls, embedded data, products and services) is permitted. **Reselling or redistributing the raw CSV/Parquet dataset itself to third parties is not permitted** (enterprise redistribution license: zenithse1211@gmail.com).
+- **Source attribution** — "Source: Financial Supervisory Service (FSS) Open DART (opendart.fss.or.kr)". Unofficial English normalization including derived metrics; not an official translation and not investment, legal, or tax advice.
+
 Code and documentation: MIT (see `LICENSE`). Data: see the FSS Open DART data notice in `LICENSE`.
+
+## Refunds
+
+Free 10-company sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and applicable consumer laws.
 
 ## More from KR Data Hub
 
