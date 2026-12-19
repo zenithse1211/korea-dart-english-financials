@@ -2,7 +2,7 @@
 
 > **English financial statements and 90-day disclosure records for 350 Korean listed companies (KOSPI 200 + KOSDAQ 150),
 > normalized from the FSS Open DART English API — as a free 10-company sample, a pay-per-call x402 API ($0.01–$0.05
-> USDC on Base), and a paid CSV + Parquet dataset.**
+> USDC on Base), and a paid CSV + Parquet dataset ($29 one-time).**
 
 This repository contains the **free 10-company sample** (CSV + Parquet), the schema, the data dictionary, and an agent
 skill (`SKILL.md`). It does **not** contain the full 350-company dataset.
@@ -32,6 +32,14 @@ Base URL: `https://krdata-dart-api.krdata.workers.dev`
 - x402 metadata: `https://krdata-dart-api.krdata.workers.dev/.well-known/x402.json` (aliases `/.well-known/x402`, `/x402`)
 - Agent guide: `https://krdata-dart-api.krdata.workers.dev/llms.txt`
 - x402scan: https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
+
+### Dataset & channels
+
+- **Full 350-company dataset — $29 one-time (CSV + Parquet, instant download via Polar):** https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
+- **Hugging Face (free 10-company sample, CSV + Parquet, dataset card):** https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample
+- **GitHub (this repository — free sample, schema, data dictionary, agent skill):** https://github.com/zenithse1211/korea-dart-english-financials
+- **ClawHub agent skill:** https://clawhub.ai/zenithse1211/skills/korea-dart-english-financials
+- **x402scan listing:** https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
 
 ### Paying with x402 (Base mainnet USDC, `eip155:8453`, exact scheme)
 
@@ -68,7 +76,10 @@ curl "https://krdata-dart-api.krdata.workers.dev/v1/sample/financials?ticker=005
 - `LICENSE` — MIT for code and documentation; FSS Open DART data notice for the data
 
 The full 350-company dataset (336 companies with all 6 filings, 7,205 disclosure events) is available through the x402
-API and a paid bundle; it is not in this repository.
+API and the paid CSV + Parquet bundle ($29 one-time, instant download via Polar):
+https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4 — it is not in this repository.
+The free 10-company sample is also on Hugging Face:
+https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample
 
 ## Attribution
 
@@ -89,5 +100,10 @@ Code and documentation: MIT (see `LICENSE`). Data: see the FSS Open DART data no
 **Seoul Commercial District Data** — store counts by business category, administrative-dong population and age structure, and 12-month real-estate trade metrics for all 427 administrative dongs in Seoul's 25 autonomous districts, built from Korean public data (data.go.kr).
 
 - **Website:** https://krdata-commercial-area.pages.dev
+- **Live API (x402 $0.01/call):** https://krdata-api.krdata.workers.dev
 - **GitHub (free Gangnam-gu sample, schema, agent skill):** https://github.com/zenithse1211/korea-commercial-district-data
 - **Hugging Face (free Gangnam-gu sample):** https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
+- **x402scan listing:** https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
+- **Full dataset ($29 one-time):** https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ
+- **Apify Actor:** https://apify.com/krdatahub/seoul-commercial-district-api
+- **ClawHub agent skill:** https://clawhub.ai/zenithse1211/skills/korea-commercial-district

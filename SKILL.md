@@ -45,6 +45,21 @@ facilitator `https://facilitator.payai.network`.
 Discovery: `GET /openapi.json` (OpenAPI 3.1.0), `GET /.well-known/x402.json`, `GET /llms.txt`.
 x402scan listing: https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
 
+## Dataset & channels
+
+- **Full 350-company dataset — $29 one-time (CSV + Parquet, instant download via Polar):**
+  https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
+- **Hugging Face (free 10-company sample, CSV + Parquet):** https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample
+- **GitHub (free sample, schema, data dictionary, this skill):** https://github.com/zenithse1211/korea-dart-english-financials
+- **ClawHub agent skill:** https://clawhub.ai/zenithse1211/skills/korea-dart-english-financials
+- **x402scan listing:** https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
+
+### When the user wants the whole dataset
+
+If the user needs all 350 companies (not just the 10 sample tickers), offer two options: the live x402 API per call
+($0.01–$0.05 USDC on Base) or the one-time $29 CSV + Parquet bundle on Polar (link above). Ask the user before paying;
+never pay automatically.
+
 ## Response highlights
 
 - Common meta: `meta.attribution` = "Source: Financial Supervisory Service (FSS) Open DART, Korea …", `meta.disclaimer` =
@@ -74,6 +89,20 @@ x402scan listing: https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac4
 | 404 | `NOT_FOUND` / `NOT_IN_FREE_SAMPLE` | Ticker not in paid data / not in the 10-company free sample |
 | 429 | `RATE_LIMITED` | Free sample limit (30 req / 60 s per IP); upgrade hint in the body |
 | 405 | `METHOD_NOT_ALLOWED` | Only GET/HEAD/OPTIONS |
+
+## More from KR Data Hub
+
+**Seoul Commercial District Data** — store counts by business category, administrative-dong population and age structure,
+and 12-month real-estate trade metrics for all 427 administrative dongs in Seoul's 25 autonomous districts.
+
+- Website: https://krdata-commercial-area.pages.dev
+- API (x402 $0.01/call): https://krdata-api.krdata.workers.dev
+- GitHub (free Gangnam-gu sample): https://github.com/zenithse1211/korea-commercial-district-data
+- Hugging Face (free Gangnam-gu sample): https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
+- x402scan listing: https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
+- Full dataset ($29 one-time): https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ
+- Apify Actor: https://apify.com/krdatahub/seoul-commercial-district-api
+- ClawHub agent skill: https://clawhub.ai/zenithse1211/skills/korea-commercial-district
 
 ## Attribution required when reporting results
 
