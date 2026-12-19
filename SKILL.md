@@ -107,7 +107,7 @@ and 12-month real-estate trade metrics for all 427 administrative dongs in Seoul
 ## Practical agent task examples
 
 1. **Check Samsung Electronics (`005930`) latest disclosures (90-day rolling feed, 1-min weekday Cron)**:
-   - Free sample check: `GET https://krdata-dart-api.krdata.workers.dev/v1/sample/005930`
+   - Free sample check: `GET https://krdata-dart-api.krdata.workers.dev/v1/sample/disclosures?ticker=005930` (and `/v1/sample/financials?ticker=005930`)
    - Paid x402 ($0.01): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/disclosures?ticker=005930` (check `is_correction`, `event_type`, `tags`)
 2. **Compare quarterly revenue across periods & verify derived figures**:
    - Paid x402 ($0.02): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/financials?ticker=005930&period=quarterly` (inspect `is_derived` flag before citing Q4 figures)
