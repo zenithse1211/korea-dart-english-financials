@@ -83,3 +83,11 @@ Not investment, legal, or tax advice. This dataset consists of factual, historic
 ## License
 
 Code and documentation: MIT (see `LICENSE`). Data: see the FSS Open DART data notice in `LICENSE`.
+
+## More from KR Data Hub
+
+**Seoul Commercial District Data** — store counts by business category, administrative-dong population and age structure, and 12-month real-estate trade metrics for all 427 administrative dongs in Seoul's 25 autonomous districts, built from Korean public data (data.go.kr).
+
+- **Website:** https://krdata-commercial-area.pages.dev
+- **GitHub (free Gangnam-gu sample, schema, agent skill):** https://github.com/zenithse1211/korea-commercial-district-data
+- **Hugging Face (free Gangnam-gu sample):** https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
