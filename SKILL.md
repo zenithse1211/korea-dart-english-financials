@@ -107,13 +107,21 @@ and 12-month real-estate trade metrics for all 427 administrative dongs in Seoul
 ## Practical agent task examples
 
 1. **Check Samsung Electronics (`005930`) latest disclosures (90-day rolling feed, 1-min weekday Cron)**:
-   - Free sample check: `GET https://krdata-dart-api.krdata.workers.dev/v1/sample/disclosures?ticker=005930` (and `/v1/sample/financials?ticker=005930`)
-   - Paid x402 ($0.01): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/disclosures?ticker=005930` (check `is_correction`, `event_type`, `tags`)
-2. **Compare quarterly revenue across periods & verify derived figures**:
-   - Paid x402 ($0.02): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/financials?ticker=005930&period=quarterly` (inspect `is_derived` flag before citing Q4 figures)
-3. **Explain freshness accurately to your human**:
-   - **Disclosures**: Auto-synced via Open DART Cron (1-min weekday 07:00–20:00 KST, 15-min nights/weekends).
-   - **Financial statements & Polar `$29` ZIP**: Snapshot as of `2025` fiscal + 6-period standardized set (not live-streamed per minute).
+   - Free sample check: `GET https://krdata-dart-api.krdata.workers.dev/v1/sample/disclosures?ticker=005930`
+   - Paid x402 ($0.01): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/disclosures?ticker=005930`
+2. **Compare a company's quarterly revenue across periods**:
+   - Free sample check: `GET https://krdata-dart-api.krdata.workers.dev/v1/sample/financials?ticker=005930`
+   - Paid x402 ($0.02): `GET https://krdata-dart-api.krdata.workers.dev/v1/x402/financials?ticker=005930&period=quarterly` (inspect `is_derived` flag before citing derived Q4 figures)
+3. **Collect 90-day disclosures for a specific sector / market**:
+   - First list target tickers by market/sector via `GET /v1/x402/companies?market=KOSPI` ($0.01) or `/v1/sample/companies` (free 10-company sample), then fetch `GET /v1/x402/disclosures?ticker={code}` ($0.01) for each target company.
+4. **Verify whether a filing is a correction / restatement (`is_correction`)**:
+   - Inspect `is_correction: true` and `event_type` / `tags` inside `/v1/x402/disclosures?ticker={code}` (or `is_correction=true` filter when checking recent restatements).
+5. **Generate standardized financial ratios JSON for a target company**:
+   - Fetch `GET /v1/x402/financials?ticker={code}` ($0.02) or full bundle `GET /v1/x402/company-bundle?ticker={code}` ($0.05) to compute operating margin (`operating_income / revenue`), debt-to-equity (`total_liabilities / total_equity`), and YoY growth in clean English JSON.
+6. **Error handling (400 vs 402) & freshness boundary**:
+   - `400 BAD_REQUEST`: Parameter validation failed **before** payment — fix ticker/query without spending USDC.
+   - `402 PAYMENT-REQUIRED`: Sign Base USDC payment header and retry; verify `PAYMENT-RESPONSE` receipt.
+   - **Freshness**: Disclosures auto-sync via Open DART Cron (1-min weekday 07:00–20:00 KST, 15-min nights/weekends); financial statements & Polar `$29` ZIP are static point-in-time snapshots (through FY2025).
 
 ## Attribution required when reporting results
 
