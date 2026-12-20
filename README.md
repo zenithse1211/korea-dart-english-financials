@@ -30,8 +30,13 @@ Base URL: `https://krdata-dart-api.krdata.workers.dev`
 
 - OpenAPI 3.1.0: `https://krdata-dart-api.krdata.workers.dev/openapi.json`
 - x402 metadata: `https://krdata-dart-api.krdata.workers.dev/.well-known/x402.json` (aliases `/.well-known/x402`, `/x402`)
+- Agent Card: `https://krdata-dart-api.krdata.workers.dev/.well-known/agent.json` (alias `/.well-known/agent-card.json`)
+- MCP: `https://krdata-dart-api.krdata.workers.dev/mcp` (GET discovery; POST JSON-RPC 2.0 `initialize` / `tools/list` / `tools/call` — never spends funds)
+- Public settlement ledger (7 columns incl. `channel (self-declared)`, `what the buyer got`, + dispatch-to-cash `route`, `request_at`, `settled_at`, `latency_seconds`; 0 rows until the first settlement): `https://krdata-dart-api.krdata.workers.dev/ledger.json` — see [LEDGER.md](LEDGER.md)
 - Agent guide: `https://krdata-dart-api.krdata.workers.dev/llms.txt`
 - x402scan: https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
+
+Every response `meta.freshness` carries `as_of` and `valid_until` (financials snapshot: `valid_until: null`; live disclosures: next scheduled Cron sync attempt). x402 settlement receipts add `authorization`, `payer_kind` (`unknown` unless self-declared via `X-Payer-Kind`), `channel_self_declared`, and measured `request_at` / `settled_at` / `latency_seconds`.
 
 ### Dataset & channels
 
