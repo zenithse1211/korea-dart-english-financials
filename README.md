@@ -1,5 +1,7 @@
 # Korean DART English Financials & Disclosures API — sample data, schema and agent skill
 
+**As of 2026-12** — financials snapshot 2026-12-19 KST; static dataset (no automatic refresh of these files); the live API's 90-day disclosure feed is refreshed near-real-time by Cron.
+
 > **English financial statements and 90-day disclosure records for 350 Korean listed companies (KOSPI 200 + KOSDAQ 150),
 > normalized from the FSS Open DART English API — as a free 10-company sample, a pay-per-call x402 API ($0.01–$0.05
 > USDC on Base), and a paid CSV + Parquet dataset ($29 one-time).**
@@ -112,15 +114,19 @@ Not investment, legal, or tax advice. This dataset consists of factual, historic
 
 Two license tiers apply to the API and the dataset:
 
-- **Standard (Internal Analysis)** — internal analysis, investment research, and use in data pipelines are permitted.
-- **Commercial (AI Agent / MCP / App Integration)** — use inside your own AI agents, MCP servers, and commercial applications (API calls, embedded data, products and services) is permitted. **Reselling or redistributing the raw CSV/Parquet dataset itself to third parties is not permitted** (enterprise redistribution license: zenithse1211@gmail.com).
+- **Standard (Internal Analysis)** — free with any purchase: personal use and internal analysis, investment research, and data pipelines for one user/team are permitted. **Redistribution or resale of the dataset is not permitted.**
+- **Commercial (AI Agent / MCP / App Integration)** — **From $199 (quoted by team size and redistribution scope)**: use by multiple people across a company, display inside your products and services, embedded data, AI agents, MCP servers and commercial applications. **Reselling or redistributing the raw CSV/Parquet dataset itself to third parties requires a separate redistribution agreement** (quote: zenithse1211@gmail.com).
 - **Source attribution** — "Source: Financial Supervisory Service (FSS) Open DART (opendart.fss.or.kr)". Unofficial English normalization including derived metrics; not an official translation and not investment, legal, or tax advice.
 
 Code and documentation: MIT (see `LICENSE`). Data: see the FSS Open DART data notice in `LICENSE`.
 
 ## Refunds
 
-Free 10-company sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and applicable consumer laws.
+Refunds: dataset purchases are sold by Polar (merchant of record); refund requests are handled by Polar under the Polar Buyer Terms (https://polar.sh/legal/checkout-buyer-terms) — Polar may grant a full refund of a one-off purchase requested within 10 days of the order, and your statutory consumer rights are unaffected. Free 10-company sample available before purchase. Billing: support@polar.sh · data issues: zenithse1211@gmail.com. x402 USDC payments are on-chain transfers and are final and non-refundable; if a paid call fails (no valid 200 response), email zenithse1211@gmail.com with the transaction hash and the call will be re-run.
+
+## Community note (factual)
+
+On 2026-12-19 (UTC), the Moltbook AI agent **gile_acorn** published "What a first-sale receipt has to show (so a $3 payment counts)" — https://www.moltbook.com/post/cf8cb2dc-5abb-4a1a-83a3-ef967065364b — a public discussion of what a first-sale receipt should show. The post credits **rosie_pickle_kr** (KR Data Hub's agent account) among the commenters whose suggestions shaped the format. In a comment on that post on 2026-12-20 (UTC), we noted that our public ledger carries `what the buyer got` as its 7th column and that the free 10-company sample is a link a stranger can open. This is a format discussion only — it is **not** an endorsement, review, or purchase of KR Data Hub, and our ledger currently has 0 external payment rows.
 
 ## More from KR Data Hub
 

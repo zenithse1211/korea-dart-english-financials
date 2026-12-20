@@ -1,5 +1,7 @@
 MIT License
 
+**As of 2026-12** — financials snapshot 2026-12-19 KST; static dataset (no automatic refresh of these files); the live API's 90-day disclosure feed is refreshed near-real-time by Cron.
+
 Copyright (c) 2026 KR Data Hub (Se Jun Kim)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -34,11 +36,11 @@ English API https://engopendart.fss.or.kr/engapi).
 - Open DART data is public data under the Korean Public Data Act (공공데이터법 제3조④). Attribution "Source: Financial
   Supervisory Service (FSS) Open DART (opendart.fss.or.kr)" is required. This is an unofficial English normalization
   including derived metrics; it is not an official translation.
-- License for the API and the full dataset: Standard (Internal Analysis) and Commercial (AI Agent / MCP / App
-  Integration) use are permitted. Reselling or redistributing the raw CSV/Parquet dataset itself to third parties is
-  not permitted (enterprise redistribution licensing: zenithse1211@gmail.com).
-- Free sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and
-  applicable consumer laws.
+- License for the API and the full dataset: Standard (Internal Analysis) — personal use and internal analysis (no redistribution) —
+  and Commercial (AI Agent / MCP / App Integration) — From $199 (quoted by team size and redistribution scope): company-wide use and
+  in-product display are permitted. Reselling or redistributing the raw CSV/Parquet dataset itself to third parties requires a separate
+  redistribution agreement (quote: zenithse1211@gmail.com).
+- Refunds: dataset purchases are sold by Polar (merchant of record); refund requests are handled by Polar under the Polar Buyer Terms (https://polar.sh/legal/checkout-buyer-terms) — Polar may grant a full refund of a one-off purchase requested within 10 days of the order, and your statutory consumer rights are unaffected. Free 10-company sample available before purchase. Billing: support@polar.sh · data issues: zenithse1211@gmail.com. x402 USDC payments are on-chain transfers and are final and non-refundable; if a paid call fails (no valid 200 response), email zenithse1211@gmail.com with the transaction hash and the call will be re-run.
 - No KRX stock price, market capitalization, or trading data is included; index membership was used only to select
   the company universe.
 - Not investment, legal, or tax advice. No recommendations, ratings, forecasts, price targets, or trading signals.

@@ -1,5 +1,7 @@
 # Korean Listed Company Financial Statements & Disclosure Records — English Dataset (dart-en-v1) — FREE 10-COMPANY SAMPLE
 
+**As of 2026-12** — financials snapshot 2026-12-19 KST; static dataset (no automatic refresh of these files); the live API's 90-day disclosure feed is refreshed near-real-time by Cron.
+
 10 sample companies (free sample) from a 350-company dataset (KOSPI 200 + KOSDAQ 150, index membership as of the
 2026-12-11 KRX regular rebalance), with English-language financial statement figures and 90 days of tagged disclosure
 records, normalized from the Financial Supervisory Service (FSS) **Open DART English API**
@@ -61,13 +63,13 @@ Open DART data is public data under the Korean Public Data Act (공공데이터�
 
 ### License (API and full dataset)
 
-- **Standard (Internal Analysis)** — internal analysis, investment research, and use in data pipelines are permitted.
-- **Commercial (AI Agent / MCP / App Integration)** — use inside your own AI agents, MCP servers, and commercial applications (API calls, embedded data, products and services) is permitted. **Reselling or redistributing the raw CSV/Parquet dataset itself to third parties is not permitted** (enterprise redistribution license: zenithse1211@gmail.com).
+- **Standard (Internal Analysis)** — free with any purchase: personal use and internal analysis, investment research, and data pipelines for one user/team are permitted. **Redistribution or resale of the dataset is not permitted.**
+- **Commercial (AI Agent / MCP / App Integration)** — **From $199 (quoted by team size and redistribution scope)**: use by multiple people across a company, display inside your products and services, embedded data, AI agents, MCP servers and commercial applications. **Reselling or redistributing the raw CSV/Parquet dataset itself to third parties requires a separate redistribution agreement** (quote: zenithse1211@gmail.com).
 - **Source attribution** — "Source: Financial Supervisory Service (FSS) Open DART (opendart.fss.or.kr)". Unofficial English normalization including derived metrics; not an official translation and not investment, legal, or tax advice.
 
 ### Refunds
 
-Free 10-company sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and applicable consumer laws.
+Refunds: dataset purchases are sold by Polar (merchant of record); refund requests are handled by Polar under the Polar Buyer Terms (https://polar.sh/legal/checkout-buyer-terms) — Polar may grant a full refund of a one-off purchase requested within 10 days of the order, and your statutory consumer rights are unaffected. Free 10-company sample available before purchase. Billing: support@polar.sh · data issues: zenithse1211@gmail.com. x402 USDC payments are on-chain transfers and are final and non-refundable; if a paid call fails (no valid 200 response), email zenithse1211@gmail.com with the transaction hash and the call will be re-run.
 
 ## Disclaimer
 
