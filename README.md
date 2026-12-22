@@ -50,10 +50,11 @@ Every response `meta.freshness` carries `as_of` and `valid_until` (financials sn
 
 ### Paying with x402 (Base mainnet USDC, `eip155:8453`, exact scheme)
 
-1. Call an x402 endpoint without payment → **HTTP 402** with a v1 `PaymentRequirementsResponse` body
-   (`accepts[0].maxAmountRequired` = price, `asset` = USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`,
-   `payTo` = `0xf1e305e23ede4fcd02f053f2265addf43ca18c21`) and a v2 `PaymentRequired` (base64) in the
-   `PAYMENT-REQUIRED` header (with `outputSchema` and `extensions.bazaar`).
+1. Call an x402 endpoint without payment → **HTTP 402** with an x402 v2 `PaymentRequired` object in both the JSON body and the base64 `PAYMENT-REQUIRED` header
+   (`x402Version: 2`, `accepts[0].network` = `eip155:8453`, `accepts[0].amount` = price,
+   `asset` = USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`,
+   `payTo` = `0xf1e305e23ede4fcd02f053f2265addf43ca18c21`, with `outputSchema` and `extensions.bazaar`;
+   `resource.url` = the endpoint URL).
 2. Retry with `X-PAYMENT` (x402 v1) or `PAYMENT-SIGNATURE` (x402 v2) = base64 `PaymentPayload`.
 3. The Worker calls the facilitator (`https://facilitator.payai.network`) `/verify`, reads D1, then `/settle` and
    returns **200** with `X-PAYMENT-RESPONSE` / `PAYMENT-RESPONSE` (base64 `SettlementResponse`).

@@ -48,9 +48,9 @@ Payment: `asset` USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, `payTo` `0xf
 facilitator `https://facilitator.payai.network`.
 
 ### How to pay (x402)
-1. Request the endpoint without payment → `402`. The body is an x402 v1 `PaymentRequirementsResponse`
-   (`accepts[0].maxAmountRequired`, `asset`, `payTo`, `resource`, `outputSchema`); the `PAYMENT-REQUIRED` header is a
-   base64 x402 v2 `PaymentRequired` (network `eip155:8453`, `amount`, `extensions.bazaar`).
+1. Request the endpoint without payment → `402`. The JSON body and the base64 `PAYMENT-REQUIRED` header carry the same
+   x402 v2 `PaymentRequired` object (`x402Version: 2`, `accepts[0].network: "eip155:8453"`, `amount`, `asset`, `payTo`,
+   `outputSchema`, `extensions.bazaar`; `resource.url` = the endpoint URL).
 2. Send the payment proof in `X-PAYMENT` (v1) or `PAYMENT-SIGNATURE` (v2): base64 `PaymentPayload`.
 3. Success → `200` JSON + `X-PAYMENT-RESPONSE` / `PAYMENT-RESPONSE` (base64 `SettlementResponse`).
 4. Parameter errors (`400 INVALID_TICKER`, `INVALID_PARAMETER`, `MISSING_PARAMETER`) are returned before any payment.
