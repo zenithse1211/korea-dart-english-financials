@@ -1,5 +1,9 @@
 # Korean DART English Financials & Disclosures API — sample data, schema and agent skill
 
+> Start with the free two-site comparison or Gangnam CSV sample. Need repeatable comparisons across Seoul? Get all 427 dongs in CSV and Parquet for US$29 once. If you need a one-page English memo for two named Seoul sites instead, see the US$49 example and request your own.
+>
+> [Two-site comparison example](https://krdata-commercial-area.pages.dev/samples/sample-memo-seongsu-hongdae.html) · [Gangnam CSV sample](https://krdata-commercial-area.pages.dev/samples/adong-commercial-profile-sample.csv) · [Full 427-dong dataset — US$29](https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ)
+
 **As of 2026-12** — financials snapshot 2026-12-19 KST; static dataset (no automatic refresh of these files); the live API's 90-day disclosure feed is refreshed near-real-time by Cron.
 
 > **English financial statements and 90-day disclosure records for 350 Korean listed companies (KOSPI 200 + KOSDAQ 150),
