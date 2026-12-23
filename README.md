@@ -2,7 +2,7 @@
 
 > Start with the free two-site comparison or Gangnam CSV sample. Need repeatable comparisons across Seoul? Get all 427 dongs in CSV and Parquet for US$29 once. If you need a one-page English memo for two named Seoul sites instead, see the US$49 example and request your own.
 >
-> [Two-site comparison example](https://krdata-commercial-area.pages.dev/samples/sample-memo-seongsu-hongdae.html) · [Gangnam CSV sample](https://krdata-commercial-area.pages.dev/samples/adong-commercial-profile-sample.csv) · [Full 427-dong dataset — US$29](https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ)
+> [Two-site comparison example](https://krdata-commercial-area.pages.dev/samples/sample-memo-seongsu-hongdae.html) · [Gangnam CSV sample](https://krdata-commercial-area.pages.dev/samples/adong-commercial-profile-sample.csv) · [Full 427-dong dataset — US$29](https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ?utm_source=github&utm_medium=owned_public&utm_campaign=krdata_launch_20261223&utm_content=dart_repo_seoul_promo_v1)
 
 **As of 2026-12** — financials snapshot 2026-12-19 KST; static dataset (no automatic refresh of these files); the live API's 90-day disclosure feed is refreshed near-real-time by Cron.
 
